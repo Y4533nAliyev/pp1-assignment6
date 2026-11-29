@@ -4,7 +4,6 @@
 
 /* function prototypes are here */
 void invert(char dst[], const char src[]);
-
 int main()
 {
 	char result [N];
@@ -23,7 +22,21 @@ int main()
 	invert(result, "HolA OlyA ^^");
 	printf("%s\n", result); //hOLa oLYa ^^
 
-	return 0;
 }
 
 // You fill in here
+void invert(char dst[], const char src[]) {
+  int i = 0;
+  while (src[i] != '\0') {
+    if (src[i] >= 'a' && src[i] <= 'z') {
+        dst[i] = src[i] - 32; // convert to uppercase
+    } else if (src[i] >= 'A' && src[i] <= 'Z') {
+        dst[i] = src[i] + 32; // convert to lowercase
+    } else {
+        dst[i] = src[i];
+    }
+    i++;
+  }
+  dst[i] = '\0';
+}
+

@@ -11,8 +11,8 @@ int main()
 	* You may add your own test cases, but do NOT remove my test cases. */
 
 	/* Test Cases: */
-	convertToHumanTime("13:00");	//  It is 1 o’clock.
-	convertToHumanTime("1:00");		//  It is 1 o’clock.
+	convertToHumanTime("13:00");	//  It is 1 oï¿½clock.
+	convertToHumanTime("1:00");		//  It is 1 oï¿½clock.
 	convertToHumanTime("00:00");	//  It is midnight.
 	convertToHumanTime("00:25");	//  It is 25 past midnight.
 	convertToHumanTime("23:55");	//  It is 5 to midnight.
@@ -27,3 +27,60 @@ int main()
 }
 
 // You fill in here
+void convertToHumanTime(const char str[]){
+	int index = 0;
+	int hour = 0;
+	int minute = 0;
+
+	// Build hour
+	while (str[index] != ':') {
+		hour = hour * 10 + (str[index] - '0');
+		index++;
+	}
+
+	index++;
+	minute = (str[index] - '0') * 10 + (str[index + 1] - '0'); 
+
+	if(minute == 0){
+if (minute == 15) {
+			printf("quarter past ");
+		} else if (minute == 30) {
+			printf("half past ");
+		} else {
+			printf("%d past ", minute);
+		}
+
+		if (hour == 0) {
+			printf("midnight.\n");
+		} else if (hour == 12) {
+			printf("noon.\n");
+		} else {
+			int h12 = hour % 12;
+			if (h12 == 0) {
+				h12 = 12;
+			}
+			printf("%d.\n", h12);
+		}
+	} else {
+		int rem = 60 - minute;
+		int nextHour = (hour + 1) % 24;
+
+		if (rem == 15) {
+			printf("quarter to ");
+		} else {
+			printf("%d to ", rem);
+		}
+
+		if (nextHour == 0) {
+			printf("midnight.\n");
+		} else if (nextHour == 12) {
+			printf("noon.\n");
+		} else {
+			int h12 = nextHour % 12;
+			if (h12 == 0) {
+				h12 = 12;
+			}
+			printf("%d.\n", h12);
+		}
+	}
+}  
